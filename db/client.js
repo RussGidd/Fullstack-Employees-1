@@ -1,3 +1,7 @@
 import pg from "pg";
-const db = new pg.Client(process.env.DATABASE_URL);
-export default db;
+
+const databaseClient = new pg.Client({
+  connectionString: process.env.DATABASE_URL,
+});
+
+export default databaseClient;

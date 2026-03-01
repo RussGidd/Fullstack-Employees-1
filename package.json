@@ -8,7 +8,7 @@
     "test": "vitest",
     "test:database": "vitest database",
     "test:server": "vitest server",
-    "db:schema": "psql -d fullstack_employees -f ./db/schema.sql",
+    "db:schema": "psql -U postgres -d fullstack_employees -f ./db/schema.sql",
     "db:seed": "node --env-file=.env db/seed.js",
     "db:reset": "npm run db:schema && npm run db:seed"
   },
@@ -16,6 +16,7 @@
     "#*": "./*.js"
   },
   "dependencies": {
+    "dotenv": "^17.3.1",
     "express": "^5.1.0",
     "pg": "^8.14.1"
   },
